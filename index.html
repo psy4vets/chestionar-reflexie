@@ -639,22 +639,12 @@
             <div id="nu-beneficiu-alt" class="conditional">
               <div class="indent-block">
                 <div class="q-label">Dacă NU →</div>
-                <div class="q-text">Dacă ceilalți refuză să schimbe ceva, ar trebui să port eu toată greutatea și responsabilitatea?</div>
-                <div class="choices">
-                  <button class="choice-btn" onclick="toggle(this,'da-resp-alt','yes')">DA — De ce?</button>
-                  <button class="choice-btn" onclick="toggle(this,'nu-resp-alt','no')">NU — Atunci ce pot face?</button>
+                <div class="flow-node" style="background:#eaf4ee; border-color:var(--yes); box-shadow:3px 3px 0 var(--yes);">
+                  <strong style="color:var(--yes);">Rămâi și continuă.</strong>
                 </div>
-                <div id="da-resp-alt" class="conditional">
-                  <div class="indent-block accent-border">
-                    <textarea class="flow-answer" placeholder="De ce crezi că ar trebui să porți singur această responsabilitate?"></textarea>
-                  </div>
-                </div>
-                <div id="nu-resp-alt" class="conditional">
-                  <div class="indent-block">
-                    <div class="q-text" style="margin-top:8px;">Atunci ce pot face?</div>
-                    <textarea class="flow-answer" placeholder="Listează acțiunile concrete pe care le poți lua…"></textarea>
-                  </div>
-                </div>
+                <p style="font-style:italic; color:var(--muted); font-size:0.9rem; margin-top:10px;">
+                  Nu renunța — nu există un beneficiu clar pentru pacienți și nu tu ești cauza problemei.
+                </p>
               </div>
             </div>
           </div>
@@ -688,22 +678,12 @@
             <div id="nu-beneficiu-nu" class="conditional">
               <div class="indent-block">
                 <div class="q-label">Dacă NU →</div>
-                <div class="q-text">Dacă ceilalți refuză să schimbe ceva, ar trebui să port eu toată greutatea și responsabilitatea?</div>
-                <div class="choices">
-                  <button class="choice-btn" onclick="toggle(this,'da-resp-nu','yes')">DA — De ce?</button>
-                  <button class="choice-btn" onclick="toggle(this,'nu-resp-nu','no')">NU — Atunci ce pot face?</button>
+                <div class="flow-node" style="background:#eaf4ee; border-color:var(--yes); box-shadow:3px 3px 0 var(--yes);">
+                  <strong style="color:var(--yes);">Rămâi și continuă.</strong>
                 </div>
-                <div id="da-resp-nu" class="conditional">
-                  <div class="indent-block accent-border">
-                    <textarea class="flow-answer" placeholder="De ce crezi că ar trebui să porți singur această responsabilitate?"></textarea>
-                  </div>
-                </div>
-                <div id="nu-resp-nu" class="conditional">
-                  <div class="indent-block">
-                    <div class="q-text" style="margin-top:8px;">Atunci ce pot face?</div>
-                    <textarea class="flow-answer" placeholder="Listează acțiunile concrete pe care le poți lua…"></textarea>
-                  </div>
-                </div>
+                <p style="font-style:italic; color:var(--muted); font-size:0.9rem; margin-top:10px;">
+                  Nu există un motiv clar să renunți — ești la locul tău.
+                </p>
               </div>
             </div>
           </div>
