@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghid de Reflecție Profesională</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #c0392b;
+    --accent-soft: #e8d5d0;
+    --muted: #7a7068;
+    --line: #d4cdc0;
+    --node-bg: #fff;
+    --node-border: #1a1a2e;
+    --yes: #2c6e49;
+    --no: #c0392b;
+    --highlight: #f0e68c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Lined paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      var(--line) 31px,
+      var(--line) 32px
+    );
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* HEADER */
+  header {
+    margin-bottom: 60px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    font-size: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* SECTION MARKERS */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.15s; }
+  .section:nth-child(3) { animation-delay: 0.25s; }
+  .section:nth-child(4) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 3px 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-title h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .side-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    position: absolute;
+    left: -28px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  /* QUESTION CARDS */
+  .q-group {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .q-item {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .q-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .q-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--line);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    padding: 6px 2px;
+    outline: none;
+    resize: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    border-bottom-color: var(--accent);
+    background: rgba(192,57,43,0.03);
+  }
+
+  textarea {
+    min-height: 72px;
+    display: block;
+  }
+
+  /* FLOWCHART */
+  .flowchart {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .flow-node {
+    background: var(--node-bg);
+    border: 1.5px solid var(--node-border);
+    padding: 14px 20px;
+    margin-bottom: 0;
+    position: relative;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .flow-node.highlight {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0 var(--accent);
+  }
+
+  .flow-node.rounded {
+    border-radius: 40px;
+    padding: 10px 24px;
+    display: inline-block;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  .flow-connector {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+  }
+
+  .flow-branch {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    align-items: flex-start;
+  }
+
+  .branch-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .branch-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+    border: 1.5px solid;
+    font-weight: 500;
+  }
+
+  .branch-label.yes { color: var(--yes); border-color: var(--yes); }
+  .branch-label.no  { color: var(--no);  border-color: var(--no); }
+
+  .arrow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .v-line {
+    width: 2px;
+    height: 20px;
+    background: var(--ink);
+  }
+
+  .arrow-head::after {
+    content: '▼';
+    font-size: 9px;
+    color: var(--ink);
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .flow-answer {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px dashed var(--line);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    padding: 5px 2px;
+    outline: none;
+    margin-top: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .flow-answer:focus { border-bottom-color: var(--accent); }
+
+  /* RADIO choices */
+  .choices {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .choice-btn {
+    cursor: pointer;
+    border: 1.5px solid var(--line);
+    padding: 6px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .choice-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .choice-btn.selected-yes { background: var(--yes); color: #fff; border-color: var(--yes); }
+  .choice-btn.selected-no  { background: var(--no);  color: #fff; border-color: var(--no); }
+
+  /* Conditional reveal */
+  .conditional {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    margin-top: 0;
+  }
+
+  .conditional.visible {
+    max-height: 800px;
+    opacity: 1;
+    margin-top: 16px;
+  }
+
+  .indent-block {
+    border-left: 3px solid var(--line);
+    padding-left: 20px;
+    margin-top: 12px;
+  }
+
+  .indent-block.accent-border {
+    border-left-color: var(--accent);
+  }
+
+  /* NUMBERED list for losses */
+  .numbered-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .num-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .num-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  /* SUBMIT */
+  .submit-section {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1.5px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .submit-note {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 300px;
+  }
+
+  .btn-print {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-print:hover { background: var(--accent); }
+
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--line);
+    margin: 40px 0;
+  }
+
+  /* small helper text */
+  .helper {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .wrapper { padding: 40px 20px 80px; }
+    .flow-branch { flex-direction: column; }
+    h1 { font-size: 1.8rem; }
+  }
+
+  @media print {
+    body::before { display: none; }
+    .btn-print { display: none; }
+    .wrapper { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-label">Jurnal de reflecție profesională</div>
+    <h1>Unde sunt acum —<br><em>și unde vreau să ajung?</em></h1>
+    <p class="header-sub">
+      Răspunde sincer la fiecare întrebare. Nu transforma răspunsurile în replici defensive față de tine însuți.
+    </p>
+  </header>
+
+
+  <!-- SECTION 1: ÎNTREBĂRI DE ORIENTARE PROFESIONALĂ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">01</span>
+      <h2>Orientare profesională</h2>
+    </div>
+    <p class="helper" style="margin-bottom:24px;">
+      ⚠ Pune-ți aceste întrebări <em>fără</em> să le transformi în replici defensive.
+    </p>
+
+    <div class="q-group">
+
+      <div class="q-item">
+        <div class="q-label">Întrebarea 1</div>
+        <div class="q-text">De ce am ales să fiu aici?</div>
+        <textarea placeholder="Scrie răspunsul tău…" rows="3"></textarea>
+      </div>
+
+      <div class="q-item">
+        <div class="q-label">Întrebarea 2</div>
+        <div class="q-text">Ce vreau să obțin prin munca mea?</div>
+        <textarea placeholder="Scrie răspunsul tău…" rows="3"></textarea>
+      </div>
+
+      <div class="q-item">
+        <div class="q-label">Întrebarea 3</div>
+        <div class="q-text">Unde vreau să mă situez ca profesionist de-a lungul timpului?</div>
+        <textarea placeholder="Scrie răspunsul tău…" rows="3"></textarea>
+      </div>
+
+      <div class="q-item">
+        <div class="q-label">Întrebarea 4</div>
+        <div class="q-text">De ce am nevoie ca să ajung acolo?</div>
+        <textarea placeholder="Scrie răspunsul tău…" rows="3"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+
+  <!-- SECTION 2: PROCESAREA UNUI EPISOD DIFICIL -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">02</span>
+      <h2>Cum trec peste un episod dificil?</h2>
+    </div>
+    <p class="helper" style="margin-bottom:24px;">Urmează pașii de mai jos pas cu pas, în ordine.</p>
+
+    <!-- Q: Puteam să fac mai mult? -->
+    <div class="flow-node highlight">
+      <strong>Puteam să fac mai mult pentru a preveni asta?</strong>
+    </div>
+
+    <div style="margin-top:12px;">
+      <div class="choices">
+        <button class="choice-btn" onclick="toggle(this,'da-preveni','yes')">DA</button>
+        <button class="choice-btn" onclick="toggle(this,'nu-preveni','no')">NU</button>
+      </div>
+    </div>
+
+    <!-- Branch DA -->
+    <div id="da-preveni" class="conditional">
+      <div class="indent-block accent-border">
+        <div class="q-label">Dacă DA →</div>
+        <div class="q-text">Ce anume puteam să fac mai bine?</div>
+        <textarea class="flow-answer" placeholder="Descrie ce ai fi putut face diferit…"></textarea>
+        <div style="margin-top:14px; padding: 10px 16px; border: 1.5px solid var(--yes); display:inline-block; font-style:italic; color: var(--yes);">
+          → Fă asta data viitoare.
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="q-text">Problema ținea <em>doar</em> de mine?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="toggle(this,'da-doarmine','yes')">DA</button>
+            <button class="choice-btn" onclick="toggle(this,'nu-doarmine','no')">NU</button>
+          </div>
+        </div>
+
+        <!-- Doar de mine = NU → comunicare asertivă -->
+        <div id="nu-doarmine" class="conditional">
+          <div class="indent-block" style="margin-top:12px;">
+            <div class="q-label">Dacă NU (implică și alții) →</div>
+            <div class="flow-node" style="margin-bottom:14px;">
+              Comunică asertiv și clar ce este necesar să se schimbe de partea celorlalți.
+            </div>
+            <textarea class="flow-answer" placeholder="Ce trebuie să comunici? Cui? Cum?"></textarea>
+          </div>
+        </div>
+
+        <!-- Dacă renunț acum... -->
+        <div id="da-doarmine" class="conditional">
+          <div class="indent-block" style="margin-top:12px;">
+            <div class="q-label">Dacă DA (ținea doar de tine) →</div>
+            <p class="helper" style="margin-bottom:8px;">Continuă cu întrebarea de mai jos.</p>
+          </div>
+        </div>
+
+        <!-- Întrebarea despre beneficiu viitor -->
+        <div style="margin-top:20px;">
+          <div class="q-text">Dacă renunț acum, aduc vreun beneficiu viitorilor pacienți?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="toggle(this,'da-beneficiu','yes')">DA</button>
+            <button class="choice-btn" onclick="toggle(this,'nu-beneficiu','no')">NU</button>
+          </div>
+        </div>
+
+        <div id="da-beneficiu" class="conditional">
+          <div class="indent-block accent-border">
+            <div class="q-label">Dacă DA →</div>
+            <div class="q-text">De ce crezi asta?</div>
+            <textarea class="flow-answer" placeholder="Explică raționamentul…"></textarea>
+          </div>
+        </div>
+
+        <div id="nu-beneficiu" class="conditional">
+          <div class="indent-block">
+            <div class="q-label">Dacă NU →</div>
+            <div class="q-text">Dacă ceilalți refuză să schimbe ceva, ar trebui să port eu toată greutatea și responsabilitatea?</div>
+            <div class="choices">
+              <button class="choice-btn" onclick="toggle(this,'da-responsabilitate','yes')">DA — De ce?</button>
+              <button class="choice-btn" onclick="toggle(this,'nu-responsabilitate','no')">NU — Atunci ce pot face?</button>
+            </div>
+
+            <div id="da-responsabilitate" class="conditional">
+              <div class="indent-block accent-border">
+                <textarea class="flow-answer" placeholder="De ce crezi că ar trebui să porți singur această responsabilitate?"></textarea>
+              </div>
+            </div>
+
+            <div id="nu-responsabilitate" class="conditional">
+              <div class="indent-block">
+                <div class="q-text" style="margin-top:8px;">Atunci ce pot face?</div>
+                <textarea class="flow-answer" placeholder="Listează acțiunile concrete pe care le poți lua…"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Branch NU -->
+    <div id="nu-preveni" class="conditional">
+      <div class="indent-block">
+        <div class="q-label">Dacă NU →</div>
+        <p style="font-style:italic; color: var(--muted); font-size:1rem;">Nu era în controlul tău. Continuă mai jos.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+
+  <!-- SECTION 3: TRAMBULINA / COLACUL DE SALVARE -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">03</span>
+      <h2>Trambulinà și colacul de salvare</h2>
+    </div>
+    <p class="helper" style="margin-bottom:24px;">
+      Această secțiune te ajută să te pregătești pentru scenarii dificile profesionale.
+    </p>
+
+    <!-- Acuzații / proces -->
+    <div class="flow-node highlight" style="margin-bottom:12px;">
+      În cazul unor acuzații sau proces — cine mă va ajuta și susține?
+    </div>
+    <textarea placeholder="Persoane, instituții, resurse la care pot apela…" rows="3" style="width:100%; border:none; border-bottom:1.5px solid var(--line); background:transparent; font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--ink); padding:6px 2px; outline:none; resize:none; transition:border-color 0.2s;"></textarea>
+
+    <div style="margin-top:32px;">
+      <div class="q-text">Ce am de pierdut în cazul în care se dovedește că sunt eu de vină? <em>(malpraxis)</em></div>
+      <div class="numbered-inputs">
+        <div class="num-item">
+          <span class="num-label">1.</span>
+          <input type="text" placeholder="Prima consecință posibilă…">
+        </div>
+        <div class="num-item">
+          <span class="num-label">2.</span>
+          <input type="text" placeholder="A doua consecință posibilă…">
+        </div>
+        <div class="num-item">
+          <span class="num-label">3.</span>
+          <input type="text" placeholder="A treia consecință posibilă…">
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div class="flow-node" style="margin-bottom:12px;">
+        Ce urmează dacă îmi pierd dreptul de practică?
+      </div>
+      <div style="display:flex; gap:24px; flex-wrap:wrap; margin-top:8px;">
+        <div style="flex:1; min-width:200px;">
+          <div class="q-label">A.</div>
+          <input type="text" placeholder="Prima variantă…">
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div class="q-label">B.</div>
+          <input type="text" placeholder="A doua variantă…">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+
+  <!-- SECTION 4: REFLECȚIE FINALĂ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">04</span>
+      <h2>Reflecție finală</h2>
+    </div>
+
+    <div class="q-item">
+      <div class="q-label">Sinteză</div>
+      <div class="q-text">Care este cel mai important lucru pe care l-ai conștientizat completând acest ghid?</div>
+      <textarea placeholder="Scrie liber…" rows="4"></textarea>
+    </div>
+
+    <div class="q-item">
+      <div class="q-label">Acțiune concretă</div>
+      <div class="q-text">Ce voi face diferit începând de mâine?</div>
+      <textarea placeholder="Un pas mic, dar concret…" rows="3"></textarea>
+    </div>
+
+  </div>
+
+
+  <!-- SUBMIT / PRINT -->
+  <div class="submit-section">
+    <p class="submit-note">Răspunsurile sunt salvate local în browser. Poți tipări pagina pentru arhivă personală.</p>
+    <button class="btn-print" onclick="window.print()">Tipărește / Salvează PDF</button>
+  </div>
+
+</div>
+
+<script>
+  // Toggle conditional blocks
+  function toggle(btn, targetId, type) {
+    const parent = btn.closest('.choices') || btn.parentElement;
+    const allBtns = parent.querySelectorAll('.choice-btn');
+    allBtns.forEach(b => {
+      b.classList.remove('selected-yes','selected-no');
+    });
+    btn.classList.add('selected-' + type);
+
+    // Find the sibling conditional divs (all conditional siblings in same parent group)
+    const allConditionals = btn.closest('.q-item, .flow-node, div')
+                               ?.parentElement
+                               ?.querySelectorAll('.conditional') || [];
+
+    // Hide target, then reveal the right one
+    const target = document.getElementById(targetId);
+    if (target) {
+      // hide all siblings at same level
+      const siblings = target.parentElement.querySelectorAll(':scope > .conditional');
+      siblings.forEach(s => s.classList.remove('visible'));
+      target.classList.add('visible');
+    }
+  }
+
+  // Auto-resize textareas
+  document.querySelectorAll('textarea').forEach(ta => {
+    ta.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  });
+</script>
+</body>
+</html>
