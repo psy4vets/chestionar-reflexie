@@ -542,7 +542,7 @@
         <!-- Doar de mine = NU → comunicare asertivă -->
         <div id="nu-doarmine" class="conditional">
           <div class="indent-block" style="margin-top:12px;">
-            <div class="q-label">Dacă NU (implică și alții) →</div>
+            <div class="q-label">Dacă NU (implică și pe alții) →</div>
             <div class="flow-node" style="margin-bottom:14px;">
               Comunică asertiv și clar ce este necesar să se schimbe de partea celorlalți.
             </div>
@@ -606,7 +606,109 @@
     <div id="nu-preveni" class="conditional">
       <div class="indent-block">
         <div class="q-label">Dacă NU →</div>
-        <p style="font-style:italic; color: var(--muted); font-size:1rem;">Nu era în controlul tău. Continuă mai jos.</p>
+
+        <!-- Sub-întrebare: Crezi că altcineva ar fi putut face mai mult? -->
+        <div class="q-text" style="margin-bottom:10px;">Crezi că altcineva ar fi putut face mai mult?</div>
+        <div class="choices">
+          <button class="choice-btn" onclick="toggle(this,'da-altcineva','yes')">DA</button>
+          <button class="choice-btn" onclick="toggle(this,'nu-altcineva','no')">NU</button>
+        </div>
+
+        <!-- DA: altcineva putea face mai mult -->
+        <div id="da-altcineva" class="conditional">
+          <div class="indent-block accent-border">
+            <div class="q-label">Dacă DA →</div>
+            <p style="font-size:1rem; color:var(--ink); margin-bottom:16px;">
+              Continuă cu întrebarea despre renunțare.
+            </p>
+            <!-- shared renunț block -->
+            <div class="q-text">Dacă renunț acum, aduc vreun beneficiu viitorilor pacienți?</div>
+            <div class="choices">
+              <button class="choice-btn" onclick="toggle(this,'da-beneficiu-alt','yes')">DA</button>
+              <button class="choice-btn" onclick="toggle(this,'nu-beneficiu-alt','no')">NU</button>
+            </div>
+
+            <div id="da-beneficiu-alt" class="conditional">
+              <div class="indent-block accent-border">
+                <div class="q-label">Dacă DA →</div>
+                <div class="q-text">De ce crezi asta?</div>
+                <textarea class="flow-answer" placeholder="Explică raționamentul…"></textarea>
+              </div>
+            </div>
+
+            <div id="nu-beneficiu-alt" class="conditional">
+              <div class="indent-block">
+                <div class="q-label">Dacă NU →</div>
+                <div class="q-text">Dacă ceilalți refuză să schimbe ceva, ar trebui să port eu toată greutatea și responsabilitatea?</div>
+                <div class="choices">
+                  <button class="choice-btn" onclick="toggle(this,'da-resp-alt','yes')">DA — De ce?</button>
+                  <button class="choice-btn" onclick="toggle(this,'nu-resp-alt','no')">NU — Atunci ce pot face?</button>
+                </div>
+                <div id="da-resp-alt" class="conditional">
+                  <div class="indent-block accent-border">
+                    <textarea class="flow-answer" placeholder="De ce crezi că ar trebui să porți singur această responsabilitate?"></textarea>
+                  </div>
+                </div>
+                <div id="nu-resp-alt" class="conditional">
+                  <div class="indent-block">
+                    <div class="q-text" style="margin-top:8px;">Atunci ce pot face?</div>
+                    <textarea class="flow-answer" placeholder="Listează acțiunile concrete pe care le poți lua…"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NU: nimeni nu putea face mai mult -->
+        <div id="nu-altcineva" class="conditional">
+          <div class="indent-block" style="margin-top:12px;">
+            <div class="q-label">Dacă NU →</div>
+            <div class="flow-node" style="margin-bottom:14px; background: #eaf4ee; border-color: var(--yes); box-shadow: 3px 3px 0 var(--yes);">
+              <strong style="color: var(--yes);">Ești unde trebuie să fii.</strong>
+            </div>
+            <p style="font-style:italic; color:var(--muted); font-size:0.95rem; margin-bottom:16px;">
+              Dacă te întrebi totuși dacă ar fi bine să renunți…
+            </p>
+
+            <div class="q-text">Dacă renunț acum, aduc vreun beneficiu viitorilor pacienți?</div>
+            <div class="choices">
+              <button class="choice-btn" onclick="toggle(this,'da-beneficiu-nu','yes')">DA</button>
+              <button class="choice-btn" onclick="toggle(this,'nu-beneficiu-nu','no')">NU</button>
+            </div>
+
+            <div id="da-beneficiu-nu" class="conditional">
+              <div class="indent-block accent-border">
+                <div class="q-label">Dacă DA →</div>
+                <div class="q-text">De ce crezi asta?</div>
+                <textarea class="flow-answer" placeholder="Explică raționamentul…"></textarea>
+              </div>
+            </div>
+
+            <div id="nu-beneficiu-nu" class="conditional">
+              <div class="indent-block">
+                <div class="q-label">Dacă NU →</div>
+                <div class="q-text">Dacă ceilalți refuză să schimbe ceva, ar trebui să port eu toată greutatea și responsabilitatea?</div>
+                <div class="choices">
+                  <button class="choice-btn" onclick="toggle(this,'da-resp-nu','yes')">DA — De ce?</button>
+                  <button class="choice-btn" onclick="toggle(this,'nu-resp-nu','no')">NU — Atunci ce pot face?</button>
+                </div>
+                <div id="da-resp-nu" class="conditional">
+                  <div class="indent-block accent-border">
+                    <textarea class="flow-answer" placeholder="De ce crezi că ar trebui să porți singur această responsabilitate?"></textarea>
+                  </div>
+                </div>
+                <div id="nu-resp-nu" class="conditional">
+                  <div class="indent-block">
+                    <div class="q-text" style="margin-top:8px;">Atunci ce pot face?</div>
+                    <textarea class="flow-answer" placeholder="Listează acțiunile concrete pe care le poți lua…"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
